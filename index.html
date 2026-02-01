@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Rojbin</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: pink;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+}
+
+#yes {
+  background: hotpink;
+  color: white;
+}
+
+#no {
+  position: absolute;
+}
+
+/* Herzen-Effekt */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+  <h2>Rojbin, willst du mein Dilemin sein? ❤️</h2>
+  <button id="yes" onclick="showUs()">Ja</button>
+  <button id="no">Nein</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+/* Nein-Button springt weg */
+function moveButton() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+/* Seite 2 – euer Bild */
+function showUs() {
+  document.getElementById("content").innerHTML = `
+    <img src="wir.jpg">
+    <h2>Wir zwei ❤️</h2>
+    <button onclick="showQueen()">Weiter</button>
+  `;
+}
+
+/* Herzen erzeugen */
+function heartsRain() {
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+
+/* Letzte Seite */
+function showQueen() {
+  document.getElementById("content").innerHTML = `
+    <img src="koenigin.jpg">
+    <h2>Ich bin offiziell dein treuester Fan 👑❤️</h2>
+  `;
+  heartsRain();
+}
+</script>
+
+</body>
+</html>
